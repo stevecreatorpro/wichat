@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WiChat — messaging that works without a network</title>
+<meta name="description" content="WiChat is an end-to-end encrypted Android messenger that passes messages phone to phone when there is no internet or mobile signal.">
+<meta property="og:title" content="WiChat — messaging that works without a network">
+<meta property="og:description" content="Encrypted messages that hop phone to phone when the network doesn't reach.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Familjen+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#"><img src="logo.svg" alt="" width="32" height="32"> WiChat</a>
+  <nav aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#business">For business</a>
+    <a href="#security">Security</a>
+    <a class="nav-cta" href="https://github.com/stevecreatorpro/wichat">Get the code</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Messages that travel phone to phone when the network doesn’t.</h1>
+    <p class="lede">WiChat is an encrypted Android messenger. With internet it works like any chat app. Without it, nearby phones pass each other’s messages along — sealed, so only the person they’re for can read them.</p>
+    <div class="actions">
+      <a class="btn primary" href="#business">See where it fits your business</a>
+      <a class="btn ghost" href="#how">How the mesh works</a>
+    </div>
+  </div>
+
+  <figure class="mesh" aria-labelledby="mesh-caption">
+    <div class="mesh-bar">
+      <span id="net-state" class="net off">No internet, no signal</span>
+      <button id="replay" class="mini">Send another</button>
+    </div>
+    <svg id="mesh-svg" viewBox="0 0 560 380" role="img" aria-label="Animation: a message travels from Ada through three nearby phones to Bola, with no internet.">
+      <g id="links"></g>
+      <g id="nodes"></g>
+      <circle id="packet" r="7" />
+    </svg>
+    <figcaption id="mesh-caption"><span id="journey">@ada → waiting for a phone to pass it on</span></figcaption>
+  </figure>
+</section>
+
+<section id="how" class="how">
+  <h2>How a message gets there</h2>
+  <ol class="steps">
+    <li>
+      <h3>You send it</h3>
+      <p>Your phone encrypts the message with the Signal Protocol and seals your name inside it. If there’s internet, it goes through the relay server as usual.</p>
+    </li>
+    <li>
+      <h3>Nearby phones carry it</h3>
+      <p>With no internet, WiChat phones within Bluetooth and Wi-Fi range link up on their own and hand the message on — up to 16 hops, kept for up to 48 hours until someone walks into range.</p>
+    </li>
+    <li>
+      <h3>It arrives, and you can watch it</h3>
+      <p>The recipient’s phone opens it and every phone stops carrying it. You see the journey live: who has it now, and when it was delivered.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="business" class="business">
+  <div class="split">
+    <div>
+      <h2>Built for the places where coverage breaks first</h2>
+      <p>Most business chat assumes a working network. Plenty of work happens where it isn’t: basements, sites, crowds, rural routes, and the hours after an outage. WiChat keeps teams talking there without new hardware — just the phones they already carry.</p>
+      <p class="stat"><strong>2.6 billion</strong> people were still offline in 2024, according to the <a href="https://www.itu.int/itu-d/reports/statistics/facts-figures-2024/">ITU</a>. Coverage gaps are a market, not an edge case.</p>
+    </div>
+    <ul class="uses">
+      <li><h3>Field and site teams</h3><p>Construction, mining, agriculture and logistics crews coordinate in places with patchy or no signal.</p></li>
+      <li><h3>Events and venues</h3><p>Stadiums and festivals overload cell towers. Staff and security keep a channel that doesn’t depend on them.</p></li>
+      <li><h3>Campuses and schools</h3><p>Students and staff message across buildings and hostels without spending mobile data.</p></li>
+      <li><h3>Emergency and NGO work</h3><p>The SOS button alerts every WiChat phone nearby with a location — useful when networks are down after floods, fires or outages.</p></li>
+      <li><h3>Low-connectivity markets</h3><p>Where data is expensive, text travels for free between nearby phones and only uses the internet when it’s there.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="model">
+  <h2>How it can earn</h2>
+  <div class="tiers">
+    <article>
+      <h3>Free for people</h3>
+      <p>The app and the offline mesh stay free. Every user adds coverage for everyone else, so growth makes the product better.</p>
+    </article>
+    <article class="featured">
+      <h3>Team plans</h3>
+      <p>A managed, private relay for an organisation, admin controls, contact directories and team groups — billed per active seat.</p>
+    </article>
+    <article>
+      <h3>Deployments</h3>
+      <p>Self-hosted relays and on-site setup for venues, campuses, NGOs and governments that must keep their data in their own hands.</p>
+    </article>
+  </div>
+  <p class="note">WiChat is an early working build being tested on real phones. These are the business models it is designed around, not current customers.</p>
+</section>
+
+<section id="security" class="security">
+  <h2>Private by design, not by policy</h2>
+  <dl class="facts">
+    <div><dt>End-to-end encryption</dt><dd>Signal Protocol (post-quantum PQXDH and the Double Ratchet) through libsignal.</dd></div>
+    <div><dt>Sealed sender on the mesh</dt><dd>Phones carrying a message can’t read it or tell who sent it; the recipient tag changes daily.</dd></div>
+    <div><dt>Encrypted on the phone</dt><dd>Chats are stored in an SQLCipher database with a key held by the Android Keystore.</dd></div>
+    <div><dt>Verifiable contacts</dt><dd>Scan each other’s QR code to confirm security keys in person; key changes are flagged.</dd></div>
+    <div><dt>No phone number needed</dt><dd>Pick a username and start. The relay server never sees message content.</dd></div>
+    <div><dt>Open source</dt><dd>The full app and relay server are on GitHub for audit.</dd></div>
+  </dl>
+</section>
+
+<section class="features">
+  <h2>Everything a team expects from chat</h2>
+  <ul class="feature-list">
+    <li>Direct and group chats</li>
+    <li>Photos, files and voice notes — offline too</li>
+    <li>Reply, edit and delete for everyone</li>
+    <li>Who’s nearby, with online status</li>
+    <li>Live message journey</li>
+    <li>Public “everyone nearby” channel and SOS</li>
+    <li>Delivery and read receipts</li>
+    <li>Profiles, themes and wallpapers</li>
+    <li>Notification reply and app lock</li>
+    <li>Storage manager and auto-delete</li>
+  </ul>
+</section>
+
+<section class="cta">
+  <h2>Try it on two phones in the same room</h2>
+  <p>Switch off Wi-Fi networks and mobile data, open WiChat on both, and send a message. That’s the whole demo.</p>
+  <a class="btn primary" href="https://github.com/stevecreatorpro/wichat">View WiChat on GitHub</a>
+</section>
+</main>
+
+<footer class="foot">
+  <p><img src="logo.svg" alt="" width="20" height="20"> WiChat for Android. Open source.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
