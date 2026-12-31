@@ -15,6 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -69,6 +70,7 @@ class LiveController @Inject constructor(
     val state: StateFlow<LiveState> = _state.asStateFlow()
 
     private var job: Job? = null
+    @Volatile private var passing: Job? = null
     @Volatile private var capture: LiveCapture? = null
     @Volatile private var player: LivePlayer? = null
     @Volatile private var relay: LiveRelay? = null
@@ -168,8 +170,8 @@ class LiveController @Inject constructor(
         val t = ticket ?: return
         if (_state.value.mode != LiveMode.WATCHING || relay != null) return
         _state.update { it.copy(startingToPassOn = true, notice = null) }
-        val parent = job
-        scope.launch {
+        // Belongs to this viewing: ended together with it, even while the hotspot is still starting.
+        passing = scope.launch {
             val out = LiveRelay(LiveCipher(t.key), depth = _state.value.depth, onAudience = ::audienceChanged)
             try {
                 out.start()
@@ -178,12 +180,12 @@ class LiveController @Inject constructor(
                     setup.values.forEach(out::publish)
                     relay = out
                 }
-                // Left or ended while the hotspot was starting.
-                if (parent?.isActive != true) { out.close(); hotspot?.stop() }
             } catch (e: Exception) {
                 Log.w(TAG, "Couldn't pass the stream on", e)
                 out.close()
                 hotspot?.stop()
+                hotspot = null
+                if (e is CancellationException) throw e
                 _state.update { it.copy(notice = e.message ?: "Couldn't open a hotspot on this phone.") }
             }
             _state.update { it.copy(startingToPassOn = false) }
@@ -268,6 +270,7 @@ class LiveController @Inject constructor(
                 if (isActive) problem = e.message ?: "Something went wrong."
             } finally {
                 withContext(NonCancellable) {
+                    passing?.cancelAndJoin(); passing = null
                     relay?.close(); relay = null
                     hotspot?.stop(); hotspot = null
                     capture = null; player = null; ticket = null
