@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.WifiTethering
 import androidx.compose.material3.Badge
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -77,6 +78,7 @@ fun ChatListScreen(
     onOpenChat: (String) -> Unit,
     onNewChat: () -> Unit,
     onSettings: () -> Unit,
+    onLive: () -> Unit,
     vm: ChatListViewModel = hiltViewModel(),
 ) {
     val conversations by vm.conversations.collectAsStateWithLifecycle()
@@ -99,6 +101,7 @@ fun ChatListScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = onLive) { Icon(Icons.Default.Videocam, "Live video") }
                     IconButton(onClick = onSettings) { Icon(Icons.Default.Settings, "Settings") }
                 },
             )

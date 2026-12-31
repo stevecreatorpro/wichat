@@ -22,6 +22,11 @@ android {
 
     }
 
+    // -Pwichat.testBuild makes a small APK that installs next to the normal app ("WiChat Test"),
+    // for trying things on real phones without touching the installed one.
+    val testBuild = project.hasProperty("wichat.testBuild")
+    defaultConfig { manifestPlaceholders["appLabel"] = if (testBuild) "WiChat Test" else "@string/app_name" }
+
     // Release signing key lives outside version control (see keystore/ in .gitignore).
     val signingProps = Properties().apply {
         rootProject.file("keystore/keystore.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
@@ -57,11 +62,12 @@ android {
             val relayUrl = (project.findProperty("wichat.relayUrl") as String?) ?: "https://"
             buildConfigField("String", "DEFAULT_RELAY_URL", "\"$relayUrl\"")
             // Real phones only: 64-bit and older 32-bit ARM.
-            ndk { abiFilters += setOf("arm64-v8a", "armeabi-v7a") }
+            ndk { abiFilters += if (testBuild) setOf("arm64-v8a") else setOf("arm64-v8a", "armeabi-v7a") }
+            if (testBuild) applicationIdSuffix = ".test"
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.findByName("release")
+            signingConfig = signingConfigs.findByName(if (testBuild) "debug" else "release")
         }
     }
 
@@ -87,6 +93,8 @@ android {
         }
         jniLibs {
             excludes += "**/libsignal_jni_testing.so"
+            // libsignal alone is ~70 MB per processor type; compressed, the APK is small enough to send.
+            useLegacyPackaging = true
         }
     }
 }
@@ -112,6 +120,8 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.exifinterface)
     implementation(libs.play.services.nearby)
+    implementation(libs.zxing.core)
+    implementation(libs.zxing.embedded) { isTransitive = false }
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.androidx.room.runtime)

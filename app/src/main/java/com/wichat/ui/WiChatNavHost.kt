@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.wichat.ui.chats.ChatListScreen
 import com.wichat.ui.conversation.ConversationScreen
+import com.wichat.ui.live.LiveScreen
 import com.wichat.ui.newchat.NewChatScreen
 import com.wichat.ui.onboarding.OnboardingScreen
 import com.wichat.ui.settings.SettingsScreen
@@ -18,6 +19,7 @@ private object Routes {
     const val CHATS = "chats"
     const val NEW_CHAT = "new_chat"
     const val SETTINGS = "settings"
+    const val LIVE = "live"
     const val CONVERSATION = "conversation/{peerId}"
     fun conversation(peerId: String) = "conversation/${Uri.encode(peerId)}"
 }
@@ -37,7 +39,11 @@ fun WiChatNavHost(registered: Boolean, onRegistered: () -> Unit) {
                 onOpenChat = { nav.navigate(Routes.conversation(it)) },
                 onNewChat = { nav.navigate(Routes.NEW_CHAT) },
                 onSettings = { nav.navigate(Routes.SETTINGS) },
+                onLive = { nav.navigate(Routes.LIVE) },
             )
+        }
+        composable(Routes.LIVE) {
+            LiveScreen(onBack = { nav.popBackStack() })
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(onBack = { nav.popBackStack() })
