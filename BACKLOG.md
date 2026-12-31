@@ -41,3 +41,14 @@ reverse), joining offline areas to the rest of the world (SYSTEM_DESIGN.md 8.4).
 Relay rate limiting and abuse controls, phone/email verification, push notifications (FCM),
 certificate pinning, encrypting received files at rest, and the release lint check (skipped once
 when building offline).
+
+## 🧪 Phone-only live video (built, not yet tried on phones)
+
+`live/`: camera and microphone → H.264/AAC → AES-GCM packets → TCP to every phone on the
+broadcaster's local-only hotspot. `LiveRelay` fans out (own queue per viewer, slow phones skip to the
+next key frame), and any viewer whose phone can run a hotspot while on another one can pass it on, up
+to three phones deep. The key is only in the QR code. Tested with real sockets in `LiveStreamTest`
+(72 viewers in two levels). Nearby chat pauses during live video. Phone tests: `TESTING_LIVE.md`.
+
+Limits: about 8-10 phones per hotspot (the phone maker decides), and anyone with the QR code can watch
+and share it. Aim for 20-40 viewers; a few hundred needs real Wi-Fi access points.

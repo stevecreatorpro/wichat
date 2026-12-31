@@ -15,8 +15,8 @@ class BitrateControl(private val target: Int) {
     fun update(congestion: Double): Int? {
         val next = when {
             // One phone in a corner shouldn't lower quality for everybody.
-            congestion >= 0.25 -> (bitrate * 0.7).toInt()
-            congestion == 0.0 -> (bitrate * 1.08).toInt()
+            congestion >= 0.25 -> bitrate * 7 / 10
+            congestion == 0.0 -> bitrate * 108 / 100
             else -> bitrate
         }.coerceIn(MIN, target)
         if (next == bitrate) return null

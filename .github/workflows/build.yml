@@ -49,6 +49,18 @@ jobs:
       - name: Debug APK
         run: ./gradlew :app:assembleDebug
 
+      # Small APK that installs next to the normal app, for trying features on real phones.
+      - name: Side-by-side test APK
+        run: |
+          ./gradlew :app:assembleRelease -Pwichat.testBuild -x lintVitalAnalyzeRelease -x lintVitalReportRelease -x lintVitalRelease
+          mkdir -p out && mv app/build/outputs/apk/release/app-release.apk out/wichat-live-test.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wichat-live-test-apk
+          path: out/wichat-live-test.apk
+          compression-level: 0
+
       # Optional: add these repository secrets to also get a signed release APK
       # (Settings > Secrets and variables > Actions). See DEVELOPING.md.
       - name: Restore release signing key
